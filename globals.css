@@ -1,0 +1,207 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #050505;
+    color: #e0e0e0;
+    overflow-x: hidden;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-rock-title {
+    font-family: 'Rock Salt', cursive;
+    letter-spacing: 2px;
+}
+
+.font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.font-rock {
+    font-family: 'Rock Salt', cursive;
+}
+
+.font-marker {
+    font-family: 'Permanent Marker', cursive;
+}
+
+.font-typewriter {
+    font-family: 'Special Elite', monospace;
+}
+
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+    border-left: 1px solid #333;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 40;
+}
+
+.grunge-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://www.transparenttextures.com/patterns/black-felt.png");
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-white {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.border-glow-white {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    border-color: #888;
+}
+
+.btn-neon {
+    transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 0 15px #ff0000;
+    border-color: #fff;
+}
+
+.btn-gold {
+    background-color: #f1c40f;
+    color: #000;
+    transition: all 0.3s ease;
+    border: 2px solid #f1c40f;
+}
+
+.btn-gold:hover {
+    background-color: #d4ac0d;
+    border-color: #d4ac0d;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+}
+
+.texture-tolex {
+    background-color: #1a1a1a;
+    background-image: url("https://www.transparenttextures.com/patterns/leather.png");
+    box-shadow: inset 0 0 20px #000;
+}
+
+.texture-grille {
+    background-color: #222;
+    background-image: radial-gradient(black 15%, transparent 16%),
+        radial-gradient(black 15%, transparent 16%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    box-shadow: inset 0 0 50px #000;
+}
+
+.panel-metal {
+    background: linear-gradient(180deg, #444 0%, #222 100%);
+    border-bottom: 2px solid #111;
+    position: relative;
+}
+
+.panel-metal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/brushed-alum.png");
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.knob {
+    border-radius: 50%;
+    background: radial-gradient(#333, #000);
+    border: 2px solid #555;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.knob::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 2px;
+    height: 40%;
+    background: white;
+    transform: translateX(-50%);
+}
+
+.btn-pedal {
+    background: radial-gradient(circle at 30% 30%, #bbb, #555);
+    border: 4px solid #333;
+    border-radius: 50%;
+    box-shadow: 0 5px 0 #111, 0 10px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s;
+}
+
+.btn-pedal:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #111, 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.btn-pedal.active {
+    background: radial-gradient(circle at 30% 30%, #ff4444, #990000);
+    box-shadow: 0 0 15px #ff0000, 0 5px 0 #333;
+}
+
+@keyframes equalizer {
+    0% {
+        height: 10%;
+    }
+
+    50% {
+        height: 100%;
+    }
+
+    100% {
+        height: 10%;
+    }
+}
+
+.eq-bar {
+    animation: equalizer 1s ease-in-out infinite;
+}
