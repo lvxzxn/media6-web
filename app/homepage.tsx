@@ -21,7 +21,7 @@ import { Song } from "./types/song";
 import { useAudioPlayer } from "@/app/hooks/use-player";
 
 import { useEvents } from "@/app/hooks/use-events";
-import { useEmail } from "./hooks/use-email";
+import { useHealth } from "@/app/hooks/use-health";
 
 import ContactSection from "./components/contact";
 import LastEvents from "./components/last-events";
@@ -29,6 +29,7 @@ import MusicControls from "./components/music-controls";
 import VinylPlayer from "./components/vinyl-player";
 import Tracklist from "./components/tracklist";
 import Gallery from "./components/gallery";
+import Maintenance from "./routes/maintenance";
 
 const scrollToSection = (id: string) => {
   const element = document.getElementById(id);
@@ -47,14 +48,12 @@ const NAV_ITEMS = [
 ];
 
 const Homepage: React.FC = () => {
+  const { checked, isMaintenance } = useHealth();
+  const { events } = useEvents();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
   const [playlist] = useState<Song[]>(SONGS);
-
-  const {
-    events,
-  } = useEvents();
 
   const {
     isPlaying, activeSong, progress, duration, volume,
@@ -83,12 +82,14 @@ const Homepage: React.FC = () => {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  if (checked && isMaintenance) {
+    return <Maintenance />;
+  }
 
   return (
     <div className="bg-[#050505] min-h-screen text-gray-200 overflow-x-hidden selection:bg-red-900 selection:text-white font-roboto text-lg">
@@ -475,7 +476,7 @@ const Homepage: React.FC = () => {
           </div>
         </div>
       </section>
-      
+
       <ContactSection />
 
       <footer className="bg-black py-10 border-t border-neutral-900">

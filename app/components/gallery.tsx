@@ -23,13 +23,6 @@ const Gallery: React.FC = () => {
                         alt="Gallery Image"
                     />
                     <div className="absolute inset-0 border-4 border-black/50 pointer-events-none"></div>
-
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <Instagram
-                            className="text-white hover:text-red-600 transition-colors"
-                            size={48}
-                        />
-                    </div>
                 </div>
             ))}
         </div>

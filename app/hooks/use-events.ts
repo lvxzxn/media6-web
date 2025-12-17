@@ -8,7 +8,7 @@ interface CreateEventPayload {
     description: string;
 }
 
-const API_URL = "https://api.media6.com.br/events";
+const API_URL = `${import.meta.env.VITE_API_URL}/events`;
 const CACHE_TTL_MS = 60 * 1000;
 
 const sortByNearestDate = (eventA: ShowEvent, eventB: ShowEvent): number => {

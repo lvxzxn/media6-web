@@ -7,7 +7,7 @@ export function useAdmin() {
   useEffect(() => {
     const verify = async () => {
       try {
-        const res = await fetch("https://api.media6.com.br/auth-status", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/auth-status`, {
           credentials: "include",
           cache: "no-store",
         });

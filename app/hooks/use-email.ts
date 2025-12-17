@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { EmailData, FormStatus, SendEmailResponse } from "@/app/types/email";
 
-const API_ENDPOINT = 'https://api.media6.com.br/mail/send';
+const API_ENDPOINT = `${import.meta.env.VITE_API_URL}/mail/send`;
 
 export const useEmail = () => {
   const [status, setStatus] = useState<FormStatus>('idle');
