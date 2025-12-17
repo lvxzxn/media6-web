@@ -7,7 +7,7 @@ export function useAdmin() {
   useEffect(() => {
     const verify = async () => {
       try {
-        const res = await fetch("http://localhost:8000/auth-status", {
+        const res = await fetch("https://api.media6.com.br/auth-status", {
           credentials: "include",
           cache: "no-store",
         });
